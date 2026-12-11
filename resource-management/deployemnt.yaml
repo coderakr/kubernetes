@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    frontend: nginx
+  name: nginx-deployment
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      frontend: nginx
+  template:
+    metadata:
+      labels:
+        frontend: nginx
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: data-cluster-worker2 
+      containers:
+      - image: nginx
+        name: nginx
